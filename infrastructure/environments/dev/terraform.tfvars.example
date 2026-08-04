@@ -1,0 +1,8 @@
+aws_region                    = "us-west-2"
+project_name                  = "cloudcart"
+environment                   = "dev"
+cluster_public_access_cidrs   = ["203.0.113.10/32"] # Replace with your public IP.
+node_instance_types           = ["t3.medium", "t3a.medium"]
+node_capacity_type            = "SPOT"
+# kubernetes_version          = "set-a-currently-supported-eks-version"
+

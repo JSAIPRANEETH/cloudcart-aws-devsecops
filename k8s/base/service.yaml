@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloudcart
+  namespace: cloudcart
+  labels:
+    app.kubernetes.io/name: cloudcart
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: cloudcart
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+

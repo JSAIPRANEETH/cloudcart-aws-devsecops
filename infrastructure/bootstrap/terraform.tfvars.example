@@ -1,0 +1,3 @@
+aws_region        = "us-west-2"
+state_bucket_name = "replace-with-a-globally-unique-cloudcart-state-bucket"
+
