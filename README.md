@@ -1,6 +1,8 @@
 # CloudCart AWS DevSecOps Platform
 
-CloudCart is an end-to-end reference platform for delivering a containerized Go service to Amazon EKS. It combines infrastructure as code, hardened Kubernetes workloads, immutable container releases, GitHub Actions, Argo CD, and Prometheus-compatible metrics in one portfolio project.
+CloudCart V2 is a responsive storefront and an end-to-end reference platform for delivering a containerized Go service to AWS. It combines an interactive application, infrastructure as code, hardened Kubernetes workloads, immutable container releases, GitHub Actions, Argo CD, and Prometheus-compatible metrics in one portfolio project.
+
+Current release: **2.0.0**. See [CHANGELOG.md](CHANGELOG.md) for the V2 additions.
 
 **Maintainer:** Sai Praneeth  
 **Purpose:** Hands-on DevOps and platform engineering portfolio project  
@@ -10,7 +12,8 @@ CloudCart is an end-to-end reference platform for delivering a containerized Go 
 
 ## What makes this implementation different
 
-- A custom dependency-free Go storefront API and web interface with tests, structured logs, health probes, graceful shutdown, and Prometheus metrics.
+- A custom dependency-free Go storefront with live search, category filters, sorting, a persistent cart, quantity controls, responsive light/dark themes, and accessible interactions.
+- A server-validated demo checkout, expanded catalog, runtime telemetry dashboard, structured logs, health probes, graceful shutdown, browser security headers, and Prometheus metrics.
 - Reusable Terraform modules for a two-AZ VPC, private EKS worker nodes, an encrypted ECR repository, KMS secret encryption, control-plane audit logs, and native S3 state locking.
 - A non-root, read-only container and Kubernetes restricted Pod Security configuration.
 - Rolling deployments, topology spreading, resource controls, horizontal autoscaling, a disruption budget, and a default-deny application network policy.
@@ -60,6 +63,9 @@ make run
 Open `http://localhost:8080`. Useful endpoints:
 
 - `/api/products`
+- `/api/categories`
+- `/api/stats`
+- `POST /api/orders` (demo validation only; no payment or persistence)
 - `/healthz`
 - `/readyz`
 - `/metrics`
@@ -71,6 +77,17 @@ docker build -t cloudcart:local app
 docker run --rm -p 8080:8080 cloudcart:local
 ```
 
+## Version 2 application features
+
+- Eight-item searchable catalog with category and price/rating sorting controls
+- Cart contents saved in the browser with safe inventory and quantity limits
+- Live subtotal, estimated tax, shipping, and free-shipping progress
+- Checkout totals recalculated from the catalog by the Go API instead of trusting the browser
+- Demo order confirmations with generated references and no collection of payment data
+- Runtime health, version, AWS region, uptime, request, and demo-order statistics
+- Responsive mobile/desktop layout, light/dark themes, reduced-motion support, and keyboard search
+- Installable web-app metadata and offline static caching when served through HTTPS
+
 ## Deploy to AWS
 
 1. Authenticate to an AWS sandbox or development account.
@@ -79,7 +96,7 @@ docker run --rm -p 8080:8080 cloudcart:local
 4. Apply the development Terraform plan.
 5. Configure `kubectl`, install the AWS Load Balancer Controller and Argo CD, and apply `gitops/application.yaml`.
 
-The exact commands, required repository variables, validation steps, and cleanup procedure are in [deployment.md](docs/deployment.md).
+The exact EKS commands, required repository variables, validation steps, and cleanup procedure are in [deployment.md](docs/deployment.md). For the simpler single-instance setup, use the [Amazon EC2 guide](docs/ec2-deployment.md).
 
 ## Validation
 

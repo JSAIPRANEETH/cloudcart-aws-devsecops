@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="CloudCart is a responsive AWS DevSecOps storefront demonstration."
+    />
+    <meta name="theme-color" content="#07111f" />
+    <title>CloudCart · AWS DevSecOps Storefront</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#catalog">Skip to catalog</a>
+
+    <header class="site-header">
+      <nav class="nav shell" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="CloudCart home">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>CloudCart</span>
+          <span class="version-chip">V2</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#catalog">Shop</a>
+          <a href="#platform">Platform</a>
+          <a href="#about">About</a>
+        </div>
+
+        <div class="nav-actions">
+          <div
+            class="service-status"
+            id="serviceStatus"
+            role="status"
+            aria-live="polite"
+          >
+            <span class="status-dot"></span>
+            <span class="status-text">Connecting</span>
+          </div>
+          <button
+            class="icon-button"
+            id="themeToggle"
+            type="button"
+            aria-label="Switch color theme"
+          >
+            <span class="theme-icon" aria-hidden="true">☀</span>
+          </button>
+          <button
+            class="cart-button"
+            id="openCart"
+            type="button"
+            aria-label="Shopping bag, 0 items"
+            aria-controls="cartDrawer"
+            aria-expanded="false"
+          >
+            <span>Bag</span>
+            <span class="cart-count" id="cartCount" aria-hidden="true">0</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero shell">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> Version 2 · Live on AWS</div>
+          <h1>Useful gear for people who <em>keep systems running.</em></h1>
+          <p>
+            Explore a responsive storefront backed by a dependency-free Go API,
+            containerized delivery, health checks, service metrics, and a secure
+            demo checkout.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#catalog"
+              >Explore products <span aria-hidden="true">↓</span></a
+            >
+            <a class="button button-secondary" href="#platform"
+              >View platform</a
+            >
+          </div>
+          <div class="hero-proof">
+            <span><b>✓</b> Server-validated totals</span>
+            <span><b>✓</b> No payment collected</span>
+            <span><b>✓</b> Persistent local cart</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="orb orb-one"></div>
+          <div class="orb orb-two"></div>
+          <div class="dashboard-card">
+            <div class="dashboard-head">
+              <div>
+                <span class="micro-label">Live service</span>
+                <strong>CloudCart API</strong>
+              </div>
+              <span class="live-badge"><i></i> Healthy</span>
+            </div>
+            <div class="terminal" aria-hidden="true">
+              <div class="terminal-dots"><i></i><i></i><i></i></div>
+              <p><span>$</span> curl /healthz</p>
+              <p class="terminal-output">{"status":"ok"}</p>
+              <p><span>$</span> deploy --strategy rolling</p>
+              <p class="terminal-output">✓ ready · zero downtime</p>
+            </div>
+            <div class="dashboard-stats">
+              <div>
+                <span>Version</span><strong id="heroVersion">v2</strong>
+              </div>
+              <div><span>Region</span><strong id="heroRegion">AWS</strong></div>
+              <div>
+                <span>Requests</span><strong id="heroRequests">—</strong>
+              </div>
+            </div>
+          </div>
+          <div class="floating-card floating-left">
+            <span>↗</span>
+            <div><b>Observable</b><small>Prometheus metrics</small></div>
+          </div>
+          <div class="floating-card floating-right">
+            <span>◆</span>
+            <div><b>Immutable</b><small>SHA image tags</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-strip" aria-label="Engineering features">
+        <div class="shell feature-strip-inner">
+          <span>Go API</span><i></i><span>Docker</span><i></i><span>AWS</span
+          ><i></i><span>Terraform</span><i></i><span>Kubernetes</span><i></i
+          ><span>GitOps</span>
+        </div>
+      </section>
+
+      <section class="catalog-section shell" id="catalog">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">Curated collection</span>
+            <h2>Tools for the cloud-native day</h2>
+            <p>
+              Search, filter, compare, and build a cart. Every total is
+              recalculated by the API at checkout.
+            </p>
+          </div>
+          <div class="result-count">
+            <strong id="resultCount">0</strong><span>products</span>
+          </div>
+        </div>
+
+        <div class="catalog-tools">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search products or features"
+              autocomplete="off"
+            />
+            <kbd>/</kbd>
+          </label>
+          <div
+            class="category-list"
+            id="categoryList"
+            role="group"
+            aria-label="Product categories"
+          ></div>
+          <label class="sort-control">
+            <span>Sort</span>
+            <select id="sortSelect">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="rating">Top rated</option>
+            </select>
+          </label>
+        </div>
+
+        <div
+          class="product-grid"
+          id="productGrid"
+          aria-live="polite"
+          aria-busy="true"
+        >
+          <div class="product-skeleton"></div>
+          <div class="product-skeleton"></div>
+          <div class="product-skeleton"></div>
+          <div class="product-skeleton"></div>
+        </div>
+        <div class="empty-state" id="emptyState" hidden>
+          <span aria-hidden="true">⌕</span>
+          <h3>No matching products</h3>
+          <p>Try another search or reset the category filter.</p>
+          <button
+            class="button button-secondary"
+            id="resetFilters"
+            type="button"
+          >
+            Reset filters
+          </button>
+        </div>
+      </section>
+
+      <section class="platform-section" id="platform">
+        <div class="shell platform-grid">
+          <div class="platform-copy">
+            <span class="section-kicker">Under the storefront</span>
+            <h2>A small app with production-minded foundations.</h2>
+            <p>
+              CloudCart V2 demonstrates the full path from source to an
+              observable service while keeping the application understandable
+              enough to explain in an interview.
+            </p>
+            <div class="platform-list">
+              <article>
+                <span>01</span>
+                <div>
+                  <h3>Secure runtime</h3>
+                  <p>
+                    Non-root scratch container, read-only Kubernetes filesystem,
+                    restricted capabilities, and browser security headers.
+                  </p>
+                </div>
+              </article>
+              <article>
+                <span>02</span>
+                <div>
+                  <h3>Reliable delivery</h3>
+                  <p>
+                    Health probes, graceful shutdown, rolling updates,
+                    autoscaling, disruption budgets, and GitOps reconciliation.
+                  </p>
+                </div>
+              </article>
+              <article>
+                <span>03</span>
+                <div>
+                  <h3>Useful signals</h3>
+                  <p>
+                    Structured request logs, health endpoints, service
+                    statistics, and Prometheus-compatible metrics.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="service-panel">
+            <div class="panel-title">
+              <div>
+                <span class="micro-label">Runtime snapshot</span>
+                <h3>Service telemetry</h3>
+              </div>
+              <button id="refreshStats" class="text-button" type="button">
+                Refresh
+              </button>
+            </div>
+            <div class="telemetry-grid">
+              <div class="telemetry-card">
+                <span>Health</span
+                ><strong id="statHealth"><i class="pulse"></i> Checking</strong>
+              </div>
+              <div class="telemetry-card">
+                <span>Version</span><strong id="statVersion">—</strong>
+              </div>
+              <div class="telemetry-card">
+                <span>Region</span><strong id="statRegion">—</strong>
+              </div>
+              <div class="telemetry-card">
+                <span>Uptime</span><strong id="statUptime">—</strong>
+              </div>
+              <div class="telemetry-card">
+                <span>Requests</span><strong id="statRequests">—</strong>
+              </div>
+              <div class="telemetry-card">
+                <span>Demo orders</span><strong id="statOrders">—</strong>
+              </div>
+            </div>
+            <div class="request-flow" role="group" aria-label="Delivery flow">
+              <span>Commit</span><b>→</b><span>CI scan</span><b>→</b
+              ><span>ECR</span><b>→</b><span>GitOps</span><b>→</b
+              ><span>EKS</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section shell" id="about">
+        <div class="about-card">
+          <div>
+            <span class="section-kicker">Portfolio implementation</span>
+            <h2>Designed to be explored, deployed, and explained.</h2>
+          </div>
+          <p>
+            This clean-room project is maintained by Sai Praneeth and combines
+            application engineering with AWS infrastructure, container security,
+            Kubernetes reliability, and automated delivery.
+          </p>
+          <a class="button button-secondary" href="/metrics"
+            >View raw metrics</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand" href="#top"
+          ><span class="brand-mark" aria-hidden="true">C</span
+          ><span>CloudCart</span></a
+        >
+        <p>Built for hands-on AWS DevSecOps learning.</p>
+        <div>
+          <a href="/healthz">Health</a><a href="/api/products">API</a
+          ><a href="/metrics">Metrics</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" inert>
+      <div class="cart-head">
+        <div>
+          <span class="section-kicker">Your selection</span>
+          <h2>Shopping bag</h2>
+        </div>
+        <button
+          class="icon-button"
+          id="closeCart"
+          type="button"
+          aria-label="Close cart"
+        >
+          ×
+        </button>
+      </div>
+      <div class="shipping-progress" id="shippingProgress">
+        <p id="shippingMessage">Add products to start your cart.</p>
+        <progress
+          id="shippingBar"
+          max="7500"
+          value="0"
+          aria-label="Progress toward free shipping"
+        ></progress>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-empty" id="cartEmpty">
+        <span aria-hidden="true">◇</span>
+        <h3>Your bag is empty</h3>
+        <p>Add something useful from the collection.</p>
+        <button
+          class="button button-secondary"
+          id="continueShopping"
+          type="button"
+        >
+          Continue shopping
+        </button>
+      </div>
+      <div class="cart-summary" id="cartSummary" hidden>
+        <dl>
+          <div>
+            <dt>Subtotal</dt>
+            <dd id="cartSubtotal">$0.00</dd>
+          </div>
+          <div>
+            <dt>Estimated shipping</dt>
+            <dd id="cartShipping">$0.00</dd>
+          </div>
+          <div>
+            <dt>Estimated tax</dt>
+            <dd id="cartTax">$0.00</dd>
+          </div>
+          <div class="total">
+            <dt>Estimated total</dt>
+            <dd id="cartTotal">$0.00</dd>
+          </div>
+        </dl>
+        <button
+          class="button button-primary checkout-button"
+          id="startCheckout"
+          type="button"
+        >
+          Demo checkout <span aria-hidden="true">→</span>
+        </button>
+        <small>No payment information is requested or stored.</small>
+      </div>
+    </aside>
+
+    <dialog class="checkout-dialog" id="checkoutDialog">
+      <form method="dialog" id="checkoutForm">
+        <div class="dialog-head">
+          <div>
+            <span class="section-kicker">Secure demo</span>
+            <h2>Confirm your order</h2>
+          </div>
+          <button
+            class="icon-button"
+            id="closeCheckout"
+            type="button"
+            aria-label="Close checkout"
+          >
+            ×
+          </button>
+        </div>
+        <p class="dialog-intro">
+          Enter contact details to test API validation. No payment is collected
+          and the order is not persisted.
+        </p>
+        <div class="form-grid">
+          <label
+            ><span>Name</span
+            ><input
+              name="name"
+              type="text"
+              minlength="2"
+              maxlength="80"
+              autocomplete="name"
+              required
+              placeholder="Sai Praneeth"
+          /></label>
+          <label
+            ><span>Email</span
+            ><input
+              name="email"
+              type="email"
+              maxlength="120"
+              autocomplete="email"
+              required
+              placeholder="sai@example.com"
+          /></label>
+        </div>
+        <div class="checkout-review">
+          <span>Order total</span><strong id="checkoutTotal">$0.00</strong>
+        </div>
+        <p class="form-error" id="checkoutError" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button
+            class="button button-secondary"
+            value="cancel"
+            type="button"
+            id="cancelCheckout"
+          >
+            Cancel</button
+          ><button class="button button-primary" type="submit" id="submitOrder">
+            Confirm demo order
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="success-dialog" id="successDialog">
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <span class="section-kicker">API confirmed</span>
+      <h2>Demo order created</h2>
+      <p id="successMessage">Your request was validated successfully.</p>
+      <div class="order-reference">
+        <span>Order reference</span><strong id="orderReference">—</strong>
+      </div>
+      <button class="button button-primary" id="closeSuccess" type="button">
+        Continue exploring
+      </button>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

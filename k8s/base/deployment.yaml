@@ -44,7 +44,7 @@ spec:
             - name: PORT
               value: "8080"
             - name: APP_VERSION
-              value: "dev"
+              value: "v2-dev"
           resources:
             requests:
               cpu: 50m
@@ -84,4 +84,3 @@ spec:
           labelSelector:
             matchLabels:
               app.kubernetes.io/name: cloudcart
-

@@ -1,0 +1,10 @@
+{
+  "name": "CloudCart AWS DevSecOps Storefront",
+  "short_name": "CloudCart",
+  "description": "A responsive storefront and AWS DevSecOps portfolio application.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#7c5cff"
+}

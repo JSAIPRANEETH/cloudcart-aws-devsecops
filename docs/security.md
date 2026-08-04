@@ -13,6 +13,8 @@
 | Availability | Probes, resource requests and limits, HPA, PDB, graceful shutdown, and topology spreading |
 | Network | ClusterIP service, ALB ingress, restricted EKS API CIDRs, and application network policy |
 | State | Encrypted, versioned, TLS-only private S3 bucket with native state locking |
+| Browser | Restrictive Content Security Policy, clickjacking protection, MIME sniffing protection, and limited browser permissions |
+| Checkout | Catalog prices and totals recalculated server-side; bounded requests, strict JSON decoding, and no payment collection or persistence |
 
 ## Production gaps
 
@@ -30,4 +32,3 @@ Before using the design for a real workload:
 ## Reporting vulnerabilities
 
 Do not open a public issue containing credentials or exploitable details. Rotate exposed credentials immediately, preserve relevant audit logs, and report the issue privately to the repository maintainer.
-

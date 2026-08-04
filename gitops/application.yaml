@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/YOUR_USERNAME/cloudcart-aws-devsecops.git
+    repoURL: https://github.com/JSAIPRANEETH/cloudcart-aws-devsecops.git
     targetRevision: main
     path: k8s/overlays/dev
   destination:
@@ -27,4 +27,3 @@ spec:
         duration: 10s
         factor: 2
         maxDuration: 3m
-

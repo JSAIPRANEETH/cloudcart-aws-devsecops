@@ -13,7 +13,7 @@ spec:
             - name: PORT
               value: "8080"
             - name: APP_VERSION
-              value: "production"
+              value: "v2-production"
           resources:
             requests:
               cpu: 100m
@@ -21,4 +21,3 @@ spec:
             limits:
               cpu: 500m
               memory: 192Mi
-
